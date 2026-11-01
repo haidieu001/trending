@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend Radar — Nghiên cứu format viral</title>
+<style>
+:root{
+  --bg:#0e1116; --panel:#161b22; --panel2:#1c232d; --border:#2b333d;
+  --text:#e6edf3; --muted:#8b98a5; --accent:#3b82f6; --accent2:#22d3ee;
+  --green:#3fb950; --orange:#f0883e; --red:#f85149; --purple:#a371f7; --yellow:#e3b341;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;
+  background:var(--panel);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.logo{font-weight:700;font-size:16px;letter-spacing:.3px}
+.logo span{color:var(--accent2)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-left:8px}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:5px 11px;font-size:12px}
+.stat b{font-size:15px;color:var(--accent2)}
+.spacer{flex:1}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:7px;padding:8px 14px;
+  cursor:pointer;font-size:13px;font-weight:600}
+.btn:hover{filter:brightness(1.1)} .btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sec{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.btn.sm{padding:4px 9px;font-size:12px}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
+select,input,textarea{background:var(--panel2);color:var(--text);border:1px solid var(--border);
+  border-radius:7px;padding:7px 10px;font-size:13px;font-family:inherit}
+textarea{width:100%;resize:vertical}
+nav{display:flex;gap:4px;padding:0 20px;background:var(--panel);border-bottom:1px solid var(--border);
+  position:sticky;top:53px;z-index:19;overflow-x:auto}
+nav button{background:transparent;border:0;color:var(--muted);padding:11px 16px;cursor:pointer;
+  font-size:13px;font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.active{color:var(--text);border-bottom-color:var(--accent)}
+main{padding:20px;max-width:1400px;margin:0 auto}
+.tab{display:none} .tab.active{display:block}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}
+.card h3{margin:0 0 12px;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--muted)} .small{font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;position:sticky;top:0}
+tr:hover td{background:var(--panel2)}
+.score{font-weight:700;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.b-extreme{background:rgba(248,81,73,.18);color:var(--red)}
+.b-strong{background:rgba(240,136,62,.18);color:var(--orange)}
+.b-action{background:rgba(63,185,80,.18);color:var(--green)}
+.b-watch{background:rgba(139,152,165,.18);color:var(--muted)}
+.tag{display:inline-block;background:var(--panel2);border:1px solid var(--border);
+  border-radius:5px;padding:1px 7px;font-size:11px;margin:1px}
+.pill{background:var(--panel2);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:12px}
+.flag{color:var(--yellow);font-size:11px}
+.progress{height:6px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;background:var(--accent);transition:width .3s}
+.logbox{background:#0a0d11;border:1px solid var(--border);border-radius:8px;padding:10px;
+  font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:220px;overflow:auto;white-space:pre-wrap}
+.empty{text-align:center;color:var(--muted);padding:40px}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;
+  max-width:640px;width:92%;max-height:88vh;overflow:auto}
+.modal h3{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{margin-bottom:10px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--panel);border:1px solid var(--border);
+  border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;z-index:200;max-width:400px;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transform:translateY(10px);transition:.25s}
+.toast.show{opacity:1;transform:none}
+.toast.err{border-left-color:var(--red)} .toast.ok{border-left-color:var(--green)}
+code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:12px}
+.hookcell{max-width:360px}
+.vel{color:var(--accent2);font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Trend <span>Radar</span></div>
+  <div class="stats" id="stats"></div>
+  <div class="spacer"></div>
+  <select id="fMarket" onchange="reloadAll()">
+    <option value="">Tất cả thị trường</option>
+    <option value="VN">🇻🇳 VN</option>
+    <option value="US">🇺🇸 US</option>
+  </select>
+  <button class="btn" id="btnCollect" onclick="startCollect()">▶ Thu thập ngay</button>
+</header>
+
+<nav>
+  <button class="active" onclick="tab('feed',this)">🔥 Outlier Feed</button>
+  <button onclick="tab('formats',this)">🧩 Chưng cất Format</button>
+  <button onclick="tab('ai',this)">🤖 Phân tích AI</button>
+  <button onclick="tab('ideas',this)">💡 Ý tưởng</button>
+  <button onclick="tab('watchlist',this)">📋 Watchlist</button>
+  <button onclick="tab('settings',this)">⚙️ Cài đặt</button>
+  <a href="/ytresearch" style="background:transparent;border:0;color:var(--muted);padding:11px 16px;
+    font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:4px;
+    border-bottom:2px solid transparent">🔍 YT Research</a>
+</nav>
+
+<main>
+  <!-- collection progress -->
+  <div class="card" id="progressCard" style="display:none">
+    <div class="row"><b id="progPhase">Đang thu thập…</b><span class="spacer"></span>
+      <span class="muted small" id="progCount"></span></div>
+    <div class="progress"><div id="progBar" style="width:0%"></div></div>
+    <div class="logbox" id="progLog"></div>
+  </div>
+
+  <!-- FEED -->
+  <div class="tab active" id="tab-feed">
+    <div class="card">
+      <div class="row">
+        <h3 style="margin:0">Video vượt trội (Outlier)</h3><span class="spacer"></span>
+        <label class="small muted">Ngưỡng score ≥</label>
+        <select id="fMinScore" onchange="loadOutliers()">
+          <option value="3">3x (hành động)</option>
+          <option value="10">10x (mạnh)</option>
+          <option value="1.5">1.5x (theo dõi)</option>
+        </select>
+        <button class="btn sec sm" onclick="doExport('md')">⬇ Xuất báo cáo</button>
+      </div>
+      <p class="small muted" style="margin:8px 0 0">
+        Outlier Score = views ÷ trung vị kênh (cùng định dạng). <b style="color:var(--green)">3–10x</b> = vùng nên làm ·
+        <b style="color:var(--orange)">10–20x</b> = mạnh · <b style="color:var(--red)">≥20x</b> = cẩn trọng (thường do yếu tố ngoại lai).
+      </p>
+    </div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table id="outTable"><thead><tr>
+        <th>Score</th><th>Dải</th><th>TT</th><th>Kênh</th><th>Views</th>
+        <th>Đà</th><th>Mẫu text</th><th class="hookcell">Tiêu đề / Hook</th><th></th>
+      </tr></thead><tbody id="outBody"></tbody></table>
+      <div class="empty" id="outEmpty">Chưa có dữ liệu. Thêm kênh ở tab Watchlist rồi bấm <b>Thu thập ngay</b>.</div>
+    </div>
+  </div>
+
+  <!-- FORMATS -->
+  <div class="tab" id="tab-formats">
+    <div class="card">
+      <h3>Chưng cất Format theo bằng chứng</h3>
+      <p class="small muted">Nhãn tự động trước hết là mẫu text/hook, chưa chắc là format hoàn chỉnh. Bảng tính cả bài không đạt,
+        chỉ dùng vùng 3–20x làm bằng chứng tái sử dụng và so sánh với baseline của từng kênh.</p>
+    </div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table><thead><tr><th>Mẫu / Format</th><th>Bằng chứng</th><th>Kênh / bài</th><th>Trúng 3–20x</th><th>Lift kênh</th><th>Đà view</th></tr></thead>
+        <tbody id="fmtBody"></tbody></table>
+      <div class="empty" id="fmtEmpty">Chưa có mẫu nào đủ 2 kênh độc lập. Thu thập thêm dữ liệu trước.</div>
+    </div>
+  </div>
+
+  <!-- AI -->
+  <div class="tab" id="tab-ai">
+    <div class="card">
+      <h3>Phân tích format bằng AI</h3>
+      <p class="small muted">Quy trình: (1) tạo prompt từ các outlier hiện có → (2) chạy qua Gemini/GPT của KICH BAN
+        hoặc Claude/ChatGPT → (3) dán JSON kết quả vào ô dưới để lưu Format & Ý tưởng.</p>
+      <div class="row">
+        <label class="small muted">Ngách (điền để AI sinh ý tưởng đúng ngách):</label>
+        <input id="aiNiche" placeholder="vd: health, us_petdrama..." style="width:200px">
+        <button class="btn" onclick="genPrompt()">1 · Tạo prompt</button>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label>Prompt (copy chạy qua AI):</label>
+        <textarea id="aiPrompt" rows="8" placeholder="Bấm 'Tạo prompt'…"></textarea>
+        <button class="btn sec sm" onclick="copyEl('aiPrompt')" style="margin-top:6px">📋 Copy prompt</button>
+      </div>
+      <div class="field">
+        <label>2 · Dán JSON kết quả AI vào đây rồi bấm Lưu:</label>
+        <textarea id="aiResult" rows="8" placeholder='{"formats":[...],"best_format_key":"...","ideas":[...]}'></textarea>
+        <button class="btn" onclick="ingestAI()" style="margin-top:6px">💾 Lưu Format & Ý tưởng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IDEAS -->
+  <div class="tab" id="tab-ideas">
+    <div class="card"><div class="row">
+      <h3 style="margin:0">Hàng đợi ý tưởng</h3><span class="spacer"></span>
+      <select id="fIdeaStatus" onchange="loadIdeas()">
+        <option value="">Tất cả</option><option value="new">Mới</option>
+        <option value="sent_kichban">Đã gửi KICH BAN</option><option value="rejected">Đã loại</option>
+      </select>
+    </div></div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table><thead><tr><th>#</th><th>Format</th><th>Hook</th><th>2 giây đầu</th><th>Ý tưởng</th><th>Rank</th><th>Trạng thái</th><th></th></tr></thead>
+        <tbody id="ideaBody"></tbody></table>
+      <div class="empty" id="ideaEmpty">Chưa có ý tưởng. Chạy Phân tích AI để sinh ý tưởng.</div>
+    </div>
+  </div>
+
+  <!-- WATCHLIST -->
+  <div class="tab" id="tab-watchlist">
+    <div class="card">
+      <div class="row">
+        <h3 style="margin:0">Kênh theo dõi</h3><span class="spacer"></span>
+        <button class="btn sm" onclick="showAdd()">+ Thêm kênh</button>
+        <button class="btn sec sm" onclick="showImport()">⇪ Nhập hàng loạt</button>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table><thead><tr><th>Handle</th><th>Tên</th><th>TT</th><th>Ngách</th><th>Video</th><th>Thu gần nhất</th><th>Bật</th><th></th></tr></thead>
+        <tbody id="chBody"></tbody></table>
+      <div class="empty" id="chEmpty">Watchlist trống. Bấm <b>+ Thêm kênh</b> để bắt đầu.</div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="tab" id="tab-settings">
+    <div class="card">
+      <h3>Cài đặt</h3>
+      <div class="grid2">
+        <div class="field"><label>Khóa truy cập từ xa (để trống = không khóa)</label>
+          <input id="setToken" placeholder="đặt chuỗi bí mật khi mở ra Internet"></div>
+        <div class="field"><label>API KICH BAN (Veo 3 Auto)</label>
+          <input id="setKichban" placeholder="http://127.0.0.1:5000"></div>
+        <div class="field"><label>Số lần cuộn mỗi kênh (nhiều = nhiều video hơn, lâu hơn)</label>
+          <input id="setScroll" type="number" min="1" max="15"></div>
+        <div class="field"><label>Nghỉ giữa mỗi lần cuộn (ms)</label>
+          <input id="setDelay" type="number" min="500" max="5000" step="100"></div>
+        <div class="field"><label>YouTube API Key (cho YT Research)</label>
+          <input id="setYtKey" placeholder="AIzaSy..."></div>
+      </div>
+      <button class="btn" onclick="saveSettings()">Lưu cài đặt</button>
+      <p class="small muted" style="margin-top:14px">
+        <b>Truy cập từ xa:</b> app nghe ở <code>0.0.0.0:8760</code>. Trong mạng LAN, vào
+        <code>http://IP-máy-này:8760</code>. Mở ra Internet: dùng Cloudflare Tunnel/ngrok trỏ vào cổng 8760
+        và <b>bắt buộc</b> đặt khóa truy cập ở trên.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Về phương pháp</h3>
+      <p class="small muted">App tính outlier theo <b>trung vị</b> (chuẩn hơn trung bình — không bị 1 hit cũ kéo lệch),
+        tách baseline theo định dạng, chuẩn hóa tuổi cho video mới, và chỉ coi format là tín hiệu khi lặp ≥2 kênh.
+        Đây là bản sửa các lỗi thống kê của phương pháp gốc.</p>
+    </div>
+  </div>
+</main>
+
+<!-- MODALS -->
+<div class="modal-bg" id="modalAdd"><div class="modal">
+  <h3>Thêm kênh</h3>
+  <div class="field"><label>Handle (vd @60giay.com)</label><input id="addHandle" placeholder="@handle"></div>
+  <div class="grid2">
+    <div class="field"><label>Thị trường</label><select id="addMarket"><option value="VN">VN</option><option value="US">US</option></select></div>
+    <div class="field"><label>Ngách</label><input id="addNiche" placeholder="vd: news, health, petdrama"></div>
+  </div>
+  <div class="row"><button class="btn" onclick="addChannel()">Thêm</button>
+    <button class="btn ghost" onclick="hide('modalAdd')">Hủy</button></div>
+</div></div>
+
+<div class="modal-bg" id="modalImport"><div class="modal">
+  <h3>Nhập hàng loạt</h3>
+  <p class="small muted">Mỗi dòng: <code>handle, thị_trường, ngách</code> (thị trường & ngách có thể bỏ trống để dùng mặc định)</p>
+  <div class="grid2">
+    <div class="field"><label>Thị trường mặc định</label><select id="impMarket"><option value="VN">VN</option><option value="US">US</option></select></div>
+    <div class="field"><label>Ngách mặc định</label><input id="impNiche"></div>
+  </div>
+  <div class="field"><textarea id="impText" rows="8" placeholder="@60giay.com, VN, news
+@theanh28entertainment, VN, news
+@mrbeast, US, challenge"></textarea></div>
+  <div class="row"><button class="btn" onclick="importChannels()">Nhập</button>
+    <button class="btn ghost" onclick="hide('modalImport')">Hủy</button></div>
+</div></div>
+
+<div class="modal-bg" id="modalSend"><div class="modal">
+  <h3>Gửi ý tưởng sang KICH BAN</h3>
+  <div class="field"><label>Chọn niche của KICH BAN</label><select id="sendNiche"></select></div>
+  <div class="field"><label>Prompt sẽ gửi (xem trước)</label><textarea id="sendPrompt" rows="7"></textarea></div>
+  <div class="row"><button class="btn" onclick="doSend()">Gửi sinh kịch bản</button>
+    <button class="btn ghost" onclick="hide('modalSend')">Hủy</button></div>
+  <p class="small muted" style="margin-top:8px">Cần Veo 3 Auto (KICH BAN) đang chạy. Nếu không, chỉ cần Copy prompt tự dùng.</p>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let POLL = null, sendIdeaId = null;
+
+function toast(msg, type){ const t=$('toast'); t.textContent=msg; t.className='toast show '+(type||'');
+  setTimeout(()=>t.className='toast',3200); }
+function tab(name, btn){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  $('tab-'+name).classList.add('active'); if(btn)btn.classList.add('active');
+  if(name==='formats')loadFormats(); if(name==='ideas')loadIdeas(); if(name==='watchlist')loadChannels(); }
+function show(id){$(id).classList.add('show')} function hide(id){$(id).classList.remove('show')}
+function copyEl(id){navigator.clipboard.writeText($(id).value);toast('Đã copy','ok')}
+function market(){return $('fMarket').value}
+async function jget(u){const r=await fetch(u);return r.json()}
+async function jpost(u,b){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});return r.json()}
+async function jdel(u){const r=await fetch(u,{method:'DELETE'});return r.json()}
+
+function bandBadge(b){const m={extreme:'⚠️ cực đại',strong:'🔥 mạnh',action:'✅ làm được',watch:'👀 theo dõi',noise:'—'};
+  return `<span class="badge b-${b}">${m[b]||b}</span>`}
+function fmtViews(n){n=+n||0;if(n>=1e6)return (n/1e6).toFixed(1)+'M';if(n>=1e3)return Math.round(n/1e3)+'K';return n}
+
+// ─── summary ───
+async function loadSummary(){const d=await jget('/api/summary');if(!d.ok)return;const s=d.summary;
+  $('stats').innerHTML=`<div class="stat">Kênh <b>${s.channels}</b></div>
+    <div class="stat">Video <b>${s.videos}</b></div>
+    <div class="stat">Outlier <b>${s.outliers}</b></div>
+    <div class="stat">Mạnh ≥10x <b>${s.strong}</b></div>
+    <div class="stat">Format <b>${s.formats}</b></div>
+    <div class="stat">Ý tưởng <b>${s.ideas}</b></div>`;}
+
+// ─── outliers ───
+let OUTLIERS=[];   // giữ mảng để nút "+ ý tưởng" tra theo index (tránh nhúng JSON vào onclick)
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+async function loadOutliers(){const ms=$('fMinScore').value;
+  const d=await jget(`/api/outliers?limit=200&min_score=${ms}${market()?'&market='+market():''}`);
+  const body=$('outBody');body.innerHTML='';
+  OUTLIERS=(d.outliers||[]);
+  $('outEmpty').style.display=OUTLIERS.length?'none':'block';
+  OUTLIERS.forEach((o,idx)=>{
+    const tr=document.createElement('tr');
+    const vel=o.velocity_vph!=null?`<span class="vel">${fmtViews(o.velocity_vph)}/h</span>`:'';
+    tr.innerHTML=`<td class="score">${(+o.outlier_score).toFixed(1)}x</td>
+      <td>${bandBadge(o.band)}</td>
+      <td><span class="tag">${esc(o.channel_market)}</span></td>
+      <td>${esc(o.channel_name||o.channel_id.replace('tiktok:',''))}<div class="small muted">${esc(o.channel_niche)}</div></td>
+      <td>${fmtViews(o.cur_views)}</td>
+      <td>${vel}</td>
+      <td>${o.format_key?`<span class="tag">${esc(o.format_key)}</span>`:''}</td>
+      <td class="hookcell"><a href="${esc(o.url)}" target="_blank">${esc((o.title||'(không tiêu đề)').slice(0,90))}</a></td>
+      <td><button class="btn ghost sm" data-idx="${idx}" onclick="quickIdea(this.dataset.idx)">+ ý tưởng</button></td>`;
+    body.appendChild(tr);});}
+
+async function quickIdea(idx){const o=OUTLIERS[+idx];if(!o)return;
+  await jpost('/api/ideas',{market:o.channel_market,niche:o.channel_niche,format_label:o.format_key||'',
+    format_key:o.format_key||'',hook:(o.title||'').slice(0,60),first_2s:o.hook||'',
+    idea:'Tái sử dụng format từ: '+(o.title||''),source_video:o.url});
+  toast('Đã thêm vào hàng đợi ý tưởng','ok');loadSummary();}
+
+// ─── formats ───
+async function loadFormats(){const d=await jget('/api/formats/distill'+(market()?'?market='+market():''));const b=$('fmtBody');b.innerHTML='';
+  const rows=d.formats||[];$('fmtEmpty').style.display=rows.length?'none':'block';
+  for(const f of rows){const tr=document.createElement('tr');
+    const evidence={proven:'✓ đã chứng minh',test:'◐ nên thử',candidate:'◌ tín hiệu sớm'}[f.evidence]||'◌ tín hiệu sớm';
+    const momentum=f.momentum_ratio!=null?f.momentum_ratio+'x':'—';
+    tr.innerHTML=`<td><b>${esc(f.format)}</b><div class="small muted">${f.format_source==='text_pattern'?'mẫu text/hook · cần xem video xác minh':'format đã xác nhận'}</div></td>
+      <td><span class="tag">${evidence}</span></td><td>${f.channels}/${f.posts}</td>
+      <td>${f.hit_rate}% <span class="small muted">(${f.hit_rate_lower}% thận trọng)</span></td>
+      <td>${f.channel_lift}x</td><td>${momentum}</td>`;b.appendChild(tr);}}
+
+// ─── ideas ───
+async function loadIdeas(){const st=$('fIdeaStatus').value;
+  const d=await jget('/api/ideas'+(st?'?status='+st:''));const b=$('ideaBody');b.innerHTML='';
+  const rows=d.ideas||[];$('ideaEmpty').style.display=rows.length?'none':'block';
+  const stName={new:'Mới',sent_kichban:'✔ đã gửi',rejected:'đã loại',queued:'chờ',done:'xong'};
+  for(const it of rows){const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${it.id}</td><td><span class="tag">${it.format_label||''}</span></td>
+      <td><b>${it.hook||''}</b></td><td class="small">${it.first_2s||''}</td>
+      <td class="small muted">${(it.idea||'').slice(0,80)}</td><td>${it.ai_rank||''}</td>
+      <td class="small">${stName[it.status]||it.status}</td>
+      <td class="row"><button class="btn sm" onclick="openSend(${it.id})">→ KICH BAN</button>
+        <button class="btn ghost sm" onclick="ideaStatus(${it.id},'rejected')">✕</button></td>`;b.appendChild(tr);}}
+async function ideaStatus(id,st){await jpost(`/api/ideas/${id}/status`,{status:st});loadIdeas();loadSummary();}
+
+// ─── send to KICH BAN ───
+async function openSend(id){sendIdeaId=id;
+  const [n,p]=await Promise.all([jget('/api/kichban/niches'),jpost('/api/kichban/preview',{idea_id:id})]);
+  const sel=$('sendNiche');sel.innerHTML='';
+  (n.niches||[]).forEach(x=>{const o=document.createElement('option');o.value=x.id;
+    o.textContent=x.name+(x.lang?' ('+x.lang+')':'');sel.appendChild(o);});
+  if(!(n.niches||[]).length){sel.innerHTML='<option value="">(không đọc được niches của KICH BAN)</option>';}
+  $('sendPrompt').value=p.prompt||'';show('modalSend');}
+async function doSend(){const nid=$('sendNiche').value;
+  const r=await jpost('/api/kichban/send',{idea_id:sendIdeaId,niche_id:nid});
+  if(r.ok){toast('Đã gửi sang KICH BAN ✔','ok');hide('modalSend');loadIdeas();}
+  else toast(r.error||'Gửi thất bại','err');}
+
+// ─── channels ───
+async function loadChannels(){const d=await jget('/api/channels'+(market()?'?market='+market():''));
+  const b=$('chBody');b.innerHTML='';const rows=d.channels||[];
+  $('chEmpty').style.display=rows.length?'none':'block';
+  for(const c of rows){const tr=document.createElement('tr');
+    const last=c.last_collect?new Date(c.last_collect*1000).toLocaleString('vi'):'chưa';
+    tr.innerHTML=`<td><a href="${c.url}" target="_blank">${c.handle}</a></td>
+      <td>${c.display_name||''}</td><td><span class="tag">${c.market||''}</span></td>
+      <td>${c.niche||''}</td><td id="cv-${btoa(c.id)}">–</td><td class="small muted">${last}</td>
+      <td><input type="checkbox" ${c.active?'checked':''} onchange="toggleCh('${c.id}',this.checked)"></td>
+      <td><button class="btn ghost sm" onclick="delCh('${c.id}')">🗑</button></td>`;b.appendChild(tr);}}
+async function toggleCh(id,a){await jpost(`/api/channels/${encodeURIComponent(id)}/toggle`,{active:a});}
+async function delCh(id){if(!confirm('Xóa kênh này?'))return;await jdel(`/api/channels/${encodeURIComponent(id)}`);
+  loadChannels();loadSummary();}
+function showAdd(){show('modalAdd')}
+async function addChannel(){const h=$('addHandle').value.trim();if(!h)return toast('Nhập handle','err');
+  await jpost('/api/channels',{handle:h,market:$('addMarket').value,niche:$('addNiche').value});
+  hide('modalAdd');$('addHandle').value='';loadChannels();loadSummary();toast('Đã thêm kênh','ok');}
+function showImport(){show('modalImport')}
+async function importChannels(){const r=await jpost('/api/channels/import',
+  {text:$('impText').value,market:$('impMarket').value,niche:$('impNiche').value});
+  hide('modalImport');loadChannels();loadSummary();toast('Đã nhập '+r.added+' kênh','ok');}
+
+// ─── collect ───
+async function startCollect(){const r=await jpost('/api/collect',{market:market()||null});
+  if(!r.ok)return toast(r.error||'Không chạy được','err');
+  toast('Bắt đầu thu thập '+r.total+' kênh','ok');pollStatus();}
+function pollStatus(){if(POLL)clearInterval(POLL);
+  POLL=setInterval(async()=>{const d=await jget('/api/collect/status');const s=d.state;
+    const card=$('progressCard');
+    if(s.running){card.style.display='block';$('btnCollect').disabled=true;
+      $('progPhase').textContent=s.phase==='clustering'?'Đang gom cụm format…':'Đang thu thập: '+(s.current||'');
+      $('progCount').textContent=`${s.done}/${s.total}`;
+      $('progBar').style.width=(s.total?100*s.done/s.total:0)+'%';
+      $('progLog').textContent=(s.log||[]).slice(-30).join('\n');
+      $('progLog').scrollTop=1e9;
+    }else{$('btnCollect').disabled=false;
+      if(card.style.display==='block'){card.style.display='none';clearInterval(POLL);POLL=null;
+        toast('Thu thập xong','ok');reloadAll();}}
+  },1200);}
+
+// ─── AI ───
+async function genPrompt(){const d=await jpost('/api/ai/format-prompt',{market:market()||null,limit:25});
+  $('aiPrompt').value=d.prompt||'';
+  const nc=$('aiNiche').value.trim();if(nc)$('aiPrompt').value=$('aiPrompt').value.replace(/\(ngách của bạn\)/g,nc);
+  toast('Đã tạo prompt — copy chạy qua AI','ok');}
+async function ingestAI(){const raw=$('aiResult').value.trim();if(!raw)return toast('Dán JSON kết quả AI','err');
+  const d=await jpost('/api/ai/ingest',{data:raw,market:market()||'',niche:$('aiNiche').value.trim()});
+  if(d.ok){toast(`Đã lưu ${d.formats} format, ${d.ideas} ý tưởng`,'ok');loadSummary();loadFormats();}
+  else toast(d.error||'Lỗi','err');}
+
+// ─── export ───
+async function doExport(fmt){const d=await jpost('/api/export',{market:market()||null,format:fmt});
+  if(d.ok){toast(`Đã xuất ${d.outliers} outlier → ${d.path.split('\\').pop()}`,'ok');
+    window.open('/api/export/download?path='+encodeURIComponent(d.path));}
+  else toast('Lỗi xuất','err');}
+
+// ─── settings ───
+async function loadSettings(){const d=await jget('/api/settings');const s=d.settings||{};
+  $('setToken').value=s.access_token||'';$('setKichban').value=s.kichban_api_base||'';
+  $('setScroll').value=s.collect_scroll_batches||4;$('setDelay').value=s.collect_delay_ms||1600;
+  $('setYtKey').value=s.youtube_api_key||'';}
+async function saveSettings(){const ytKey=$('setYtKey').value;
+  const payload={access_token:$('setToken').value,
+  kichban_api_base:$('setKichban').value,collect_scroll_batches:+$('setScroll').value,
+  collect_delay_ms:+$('setDelay').value};
+  if(ytKey&&ytKey!=='••••••••')payload.youtube_api_key=ytKey;
+  await jpost('/api/settings',payload);toast('Đã lưu','ok');}
+
+function reloadAll(){loadSummary();loadOutliers();}
+// init
+loadSummary();loadOutliers();loadSettings();
+// nếu đang thu thập dở (mở lại trang) thì bắt nhịp
+jget('/api/collect/status').then(d=>{if(d.state&&d.state.running)pollStatus()});
+setInterval(loadSummary,15000);
+</script>
+</body>
+</html>

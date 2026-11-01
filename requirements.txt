@@ -1,0 +1,13 @@
+# Trend Radar — trend research app for TikTok/YouTube
+# Python 3.10+
+flask>=3.0
+waitress>=3.0
+websocket-client>=1.6
+requests>=2.31
+# Review video do người dùng chọn: yt-dlp tải bản tạm; Pillow làm contact sheet;
+# Whisper chỉ chạy khi người dùng bật trích lời thoại (model tiny tải lần đầu).
+yt-dlp>=2025.1.15
+Pillow>=10.0
+faster-whisper>=1.1.0
+# playwright is optional (used only if you prefer Playwright over raw CDP);
+# the default collector talks to Chrome over CDP with websocket-client only.

@@ -1,0 +1,109 @@
+Cách dự đoán một video sẽ viral trước khi nó viral
+Tác giả Fokki mở đầu bằng một con số khá ấn tượng: 11.900 USD doanh thu trong một tháng, chỉ với 4 công cụ. Nhưng điều đáng chú ý hơn là họ không kiếm tiền nhờ edit đẹp hay may mắn trúng trend. Họ cho rằng mình có thể dự đoán một video sẽ viral trước cả khi bắt đầu làm nó.
+Theo tác giả Fokki, ngay lúc này luôn có một người nào đó trong đúng lĩnh vực của bạn vừa đăng một video sẽ đạt hàng triệu lượt xem trong vài ngày tới. Video đó không hề ngẫu nhiên. Nó là kết quả của một format đã chứng minh được hiệu quả. Phần lớn mọi người chỉ nhìn thấy chủ đề của video rồi lướt qua, còn một số ít sẽ nhìn thấy mẫu (pattern) phía sau, thay bằng một chủ đề mới rồi xuất bản trước khi xu hướng bão hòa. Tác giả cho rằng tuổi thọ của một format viral thường chỉ khoảng 2 tuần. Sau khoảng thời gian đó, quá nhiều người bắt chước và hiệu quả giảm rất nhanh. Vì vậy, lợi thế lớn nhất không phải sáng tạo, mà là tốc độ nhận ra format và tái sử dụng nó.
+Sai lầm khiến phần lớn kênh Faceless không thể phát triển
+Theo tác giả, rất nhiều người làm YouTube Shorts, TikTok hay Reels đều đi theo cùng một quy trình. Họ chọn một chủ đề mình thích, dành hàng giờ viết nội dung, tạo hình ảnh, dựng video rồi đăng lên với hy vọng thuật toán sẽ phân phối.
+Kết quả thường chỉ vài trăm lượt xem.
+Vấn đề không nằm ở kỹ năng dựng video.
+Vấn đề nằm ở đầu vào.
+Tác giả đưa ra một nhận định khá thú vị:
+Một video viral là một format đã được chứng minh hiệu quả, kết hợp với một chủ đề mới.
+Trong công thức đó, format mới là tài sản, còn chủ đề chỉ là biến số có thể thay đổi liên tục.
+Nếu tìm được đúng format đang hoạt động trong tuần này và áp dụng cho lĩnh vực của mình trước khi "cửa sổ 2 tuần" khép lại, khả năng tạo ra video viral sẽ cao hơn rất nhiều so với việc cố nghĩ ra một ý tưởng hoàn toàn mới.
+Toàn bộ workflow chỉ gồm 4 công cụ
+Workflow của tác giả khá đơn giản:
+Research → Claude → CapCut → Make → Views
+Hay nói cách khác:
+Nghiên cứu → Viết nội dung → Dựng video → Đăng đa nền tảng → Theo dõi dữ liệu → Quay lại nghiên cứu.
+Điều đáng chú ý là tác giả cho rằng 80% kết quả nằm ở bước nghiên cứu. Nếu bỏ qua bước này thì ba công cụ còn lại chỉ giúp tạo ra những video đẹp nhưng không ai xem.
+Bước 1: Xây dựng cỗ máy nghiên cứu format
+Thay vì tự hỏi "Hôm nay mình nên làm video gì?", tác giả luôn bắt đầu bằng câu hỏi:
+"Video nào đang vượt trội hơn bình thường và tại sao?"
+Đầu tiên, họ theo dõi khoảng 40 kênh Faceless trong cùng một lĩnh vực. Có thể là AI, lịch sử, động lực, thú cưng hay bất kỳ niche nào.
+Sau đó mở một Google Sheet và mỗi ngày ghi lại những video có hiệu suất bất thường.
+Điểm quan trọng là không nhìn vào số lượt xem tuyệt đối.
+Thay vào đó, họ sử dụng một chỉ số gọi là Outlier Score.
+Công thức rất đơn giản:
+Outlier Score = Lượt xem video / Lượt xem trung vị của kênh
+Ví dụ, một kênh thường chỉ đạt khoảng 20.000 lượt xem mỗi video nhưng bất ngờ có một video đạt 900.000 lượt xem.
+Outlier Score lúc này là 45.
+Theo tác giả:
+Trên 10 đã là tín hiệu đáng chú ý.
+Trên 30 là một format nên bắt chước ngay trong tuần đó.
+Ngược lại, một video đạt 2 triệu view trên một kênh vốn trung bình cũng đạt 5 triệu view thì gần như không cho bạn bài học nào cả. Điều đáng học luôn là những video vượt xa chính mức trung bình của kênh, chứ không phải video có nhiều view nhất.
+Hầu hết mọi người nhầm giữa Topic và Format
+Đây là insight quan trọng nhất của cả bài viết.
+Tác giả cho rằng đa số mọi người nhìn thấy chủ đề, trong khi người làm nội dung giỏi nhìn thấy format.
+Ví dụ:
+"POV: Bạn là người cuối cùng trên Trái Đất."
+Nhiều người nghĩ đây là video về sự cô đơn.
+Nhưng thực ra, thứ tạo nên thành công là format:
+POV: Bạn là người cuối cùng...
+Format này có thể biến thành:
+Người cuối cùng còn dùng Internet quay số.
+Hiệp sĩ cuối cùng.
+Con rồng cuối cùng.
+Barista cuối cùng.
+Người cuối cùng còn nhớ Windows XP.
+Chỉ cần thay chủ đề. Cấu trúc gần như giữ nguyên.
+Theo tác giả, topic chết rất nhanh, nhưng format có thể sống nhiều tháng và tạo ra hàng trăm video khác nhau.
+Hai giây đầu tiên quyết định gần như toàn bộ video
+Một thói quen khác của tác giả là phân tích cực kỹ 2 giây đầu tiên của mọi video viral.
+Với mỗi video Outlier, họ đều ghi lại hai thông tin:
+Frame đầu tiên người xem nhìn thấy.
+Dòng chữ đầu tiên xuất hiện trên màn hình.
+Đó chính là phần khiến người xem dừng lướt.
+Nếu hai giây đầu không đủ mạnh thì phần còn lại của video gần như không còn cơ hội phát huy.
+Claude không dùng để brainstorm, mà để tìm quy luật
+Sau khi thu thập khoảng 20 video Outlier, tác giả đưa toàn bộ tiêu đề, hook và Outlier Score vào Claude.
+Nhiệm vụ đầu tiên của Claude không phải tạo ý tưởng.
+Claude phải:
+nhóm các video thành 5 format lặp lại,
+mô tả quy luật của từng format,
+xếp hạng format nào dễ tái sử dụng nhất sang một chủ đề mới.
+Sau đó mới tiếp tục yêu cầu Claude lấy format mạnh nhất và tạo 30 ý tưởng video mới cho đúng lĩnh vực của mình.
+Mỗi ý tưởng đều phải có:
+hook tối đa 8 từ,
+hình ảnh xuất hiện trong 2 giây đầu,
+và được Claude tự xếp hạng theo khả năng giữ chân người xem.
+Theo tác giả, lúc này bạn không còn "đoán" người xem thích gì nữa, mà đang sử dụng chính những cấu trúc đã được thị trường kiểm chứng.
+Có những format gần như tháng nào cũng viral
+Qua quá trình nghiên cứu, tác giả nhận thấy một số format liên tục quay trở lại.
+Ví dụ như:
+POV: Bạn là... khi...
+Nếu... nhưng...
+Đồ vật tự chuyển động rồi cuối video mới tiết lộ nguyên nhân.
+Video biến đổi từ đầu đến cuối không cần lời thoại.
+Level 1 vs Level 100.
+Một cảnh bình thường nhưng hai giây cuối đảo ngược hoàn toàn.
+Hay format "Một ngày làm việc của...", trong đó nhân vật có thể là một hòn đá, một người nông dân thời Trung Cổ hay một con cá dưới đáy đại dương.
+Theo tác giả, chính hình dạng của câu chuyện mới là thứ được tái sử dụng. Chủ đề chỉ là biến số thay đổi.
+Claude viết Shot List thay vì viết văn
+Sau khi chọn được ý tưởng, Claude không tạo một bài viết dài.
+Nó tạo trực tiếp shot list cho video.
+Bao gồm:
+hook trong 2 giây đầu,
+5 cảnh quay,
+lời thoại tương ứng từng cảnh,
+và hai giây cuối đủ hấp dẫn để người xem muốn xem lại hoặc để lại bình luận.
+Toàn bộ nội dung được viết theo tư duy dựng phim chứ không phải viết blog.
+CapCut và Make chỉ là hai mắt xích cuối cùng
+CapCut nhận shot list rồi tự tạo từng cảnh, animate, thêm AI voice, subtitle và xuất video dọc 9:16. Sau khi video hoàn thành, Make sẽ tự động đăng lên TikTok, YouTube Shorts và Instagram Reels.
+Sau 48 giờ, Make tiếp tục lấy dữ liệu từ API của từng nền tảng, ghi số lượt xem trở lại Google Sheet, tính Outlier Score mới và gửi thông báo Telegram nếu có video nào vượt mức trung bình của chính kênh trên 10 lần.
+Điều này tạo thành một vòng lặp học liên tục. Video thành công sẽ quay trở thành dữ liệu đầu vào cho lần nghiên cứu tiếp theo.
+Theo tác giả, chỉ cần khoảng 4 giờ để thiết lập toàn bộ workflow này, sau đó hệ thống có thể hoạt động gần như tự động.
+Workflow này kiếm tiền như thế nào?
+Ngoài doanh thu từ YouTube Shorts hay TikTok, tác giả còn xây dựng nhiều nguồn thu khác. Một kênh Faceless có khoảng 100.000 người theo dõi và sở hữu một format đã được chứng minh có thể bán với giá từ 3.000 đến 10.000 USD.
+Nếu làm dịch vụ sản xuất Shorts cho doanh nghiệp, mức giá dao động khoảng 80–250 USD mỗi video. Chỉ cần khoảng 10 video mỗi tháng theo dạng retainer cũng có thể mang về 2.000–5.000 USD.
+Ngoài ra, chính bảng nghiên cứu Outlier cũng trở thành sản phẩm. Ví dụ bán báo cáo hàng tháng với giá 29 USD, chỉ cần 40 người đăng ký đã tạo ra khoảng 1.160 USD/tháng. Prompt Claude và workflow Make cũng có thể đóng gói thành sản phẩm số, chẳng hạn một bộ "Viral Format Finder Kit" giá 37 USD để bán không giới hạn.
+Chi phí rất nhỏ so với hệ thống
+Toàn bộ workflow chỉ cần khoảng:
+Claude Pro: 20 USD/tháng
+CapCut Pro: 15 USD/tháng
+Make Core: 9 USD/tháng
+Google Workspace: 6 USD/tháng
+Tổng chi phí khoảng 50 USD mỗi tháng.
+Theo lộ trình tác giả chia sẻ, tháng đầu chủ yếu dành để thiết lập hệ thống. Đến tháng thứ hai có thể đạt khoảng 500–1.100 USD, tháng thứ ba khoảng 1.800–3.200 USD, tháng thứ sáu 4.500–7.000 USD, tháng thứ chín 7.000–10.000 USD và sau khoảng một năm có thể đạt 11.000–16.000 USD mỗi tháng.
+Điều đáng học nhất
+Điều mình thấy thú vị nhất là cách tác giả đảo ngược toàn bộ quy trình sáng tạo nội dung. Thay vì làm video trước rồi hy vọng thuật toán phân phối, họ dành phần lớn thời gian để nghiên cứu format nào đang thắng, hiểu vì sao nó thắng, sau đó mới thay một chủ đề mới vào đúng cấu trúc đó.
+Nói cách khác, AI không phải thứ tạo ra video viral. AI chỉ giúp tăng tốc sản xuất. Thứ quyết định thành công vẫn là khả năng nhận diện pattern từ dữ liệu, bởi trong thế giới nội dung, format mới là tài sản có thể tái sử dụng, còn chủ đề chỉ là biến số được thay thế liên tục.

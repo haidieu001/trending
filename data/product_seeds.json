@@ -1,0 +1,25 @@
+{
+  "_note": "Từ khóa khám phá SẢN PHẨM TIỀM NĂNG trên TikTok Shop VN. Dựa theo danh mục sản phẩm hiện có trong KICH BAN/VEO3_PRO. Sửa/bổ sung tự do.",
+  "categories": [
+    { "name": "Tóc & dầu gội thảo dược",
+      "keywords": ["dầu gội thảo dược", "giảm rụng tóc", "xà phòng gội đầu thảo dược"] },
+    { "name": "Trà thảo mộc",
+      "keywords": ["trà thảo mộc", "trà mát gan", "trà điều kinh", "trà giảm cân thảo mộc"] },
+    { "name": "Ngũ cốc & bột dinh dưỡng",
+      "keywords": ["ngũ cốc dinh dưỡng", "bột rau má", "mầm đậu nành", "bột ngũ cốc ăn kiêng"] },
+    { "name": "Da & kem bôi",
+      "keywords": ["kem bôi viêm da", "kem trị mụn thảo dược", "xà phòng thảo dược"] },
+    { "name": "Mẹ & bé",
+      "keywords": ["men vi sinh cho bé", "vitamin cho bé", "siro ăn ngon cho bé"] },
+    { "name": "Răng miệng",
+      "keywords": ["kem đánh răng trắng răng", "nước súc miệng thảo dược"] },
+    { "name": "Sức khỏe khác",
+      "keywords": ["cao dán đau lưng", "viên uống bổ não", "an cung ngưu hoàng"] },
+    { "name": "Sách",
+      "keywords": ["sách hay nên đọc", "sách tư duy"] },
+    { "name": "Thời trang nữ",
+      "keywords": ["áo nữ hot trend", "quần ống rộng nữ", "đồ ngủ nữ"] },
+    { "name": "Gia dụng tiện ích",
+      "keywords": ["đồ gia dụng thông minh", "dụng cụ nhà bếp tiện lợi"] }
+  ]
+}

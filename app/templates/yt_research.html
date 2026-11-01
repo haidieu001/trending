@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YT Research — Tìm kênh YouTube + Cross-check TikTok</title>
+<meta name="description" content="Nghiên cứu kênh YouTube theo lĩnh vực, kiểm tra video có được tái sử dụng trên TikTok">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d12; --bg2:#0e1218; --panel:#141921; --panel2:#1a2030; --panel3:#1e2638;
+  --border:#252d3a; --border2:#2e3848;
+  --text:#e8edf4; --text2:#c8d0dc; --muted:#6b7a8d; --muted2:#4a5568;
+  --accent:#6366f1; --accent2:#818cf8; --accent-glow:rgba(99,102,241,.15);
+  --cyan:#22d3ee; --cyan-glow:rgba(34,211,238,.12);
+  --green:#34d399; --green-dim:rgba(52,211,153,.15);
+  --orange:#fb923c; --orange-dim:rgba(251,146,60,.15);
+  --red:#f87171; --red-dim:rgba(248,113,113,.12);
+  --yellow:#fbbf24; --yellow-dim:rgba(251,191,36,.12);
+  --purple:#a78bfa; --purple-dim:rgba(167,139,250,.12);
+  --gradient-header:linear-gradient(135deg, #141921 0%, #1a1e2e 100%);
+  --shadow:0 4px 24px rgba(0,0,0,.35);
+  --shadow-lg:0 8px 40px rgba(0,0,0,.5);
+  --radius:10px; --radius-sm:7px; --radius-lg:14px;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+body{background:var(--bg); color:var(--text); font:14px/1.6 'Inter',system-ui,-apple-system,sans-serif;
+  min-height:100vh}
+a{color:var(--cyan); text-decoration:none; transition:color .2s}
+a:hover{color:var(--accent2); text-decoration:underline}
+
+/* ─── Header ─── */
+.header{background:var(--gradient-header); border-bottom:1px solid var(--border);
+  padding:16px 24px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(12px)}
+.logo{font-weight:700; font-size:17px; letter-spacing:.3px; display:flex; align-items:center; gap:8px}
+.logo .icon{font-size:22px}
+.logo .yt{color:var(--red)} .logo .sep{color:var(--muted2); margin:0 2px}
+.logo .tk{color:var(--cyan)}
+.back-link{color:var(--muted); font-size:13px; display:flex; align-items:center; gap:4px;
+  transition:color .2s; border:1px solid var(--border); border-radius:var(--radius-sm);
+  padding:5px 12px}
+.back-link:hover{color:var(--text); text-decoration:none; border-color:var(--muted)}
+.spacer{flex:1}
+.stats-bar{display:flex; gap:10px; flex-wrap:wrap}
+.stat-chip{background:var(--panel2); border:1px solid var(--border); border-radius:20px;
+  padding:4px 14px; font-size:12px; display:flex; align-items:center; gap:6px}
+.stat-chip b{color:var(--cyan); font-size:14px; font-weight:600}
+.stat-chip.warn b{color:var(--orange)}
+
+/* ─── Layout ─── */
+.container{max-width:1500px; margin:0 auto; padding:20px 24px}
+
+/* ─── Search panel ─── */
+.search-panel{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:24px; margin-bottom:20px; position:relative; overflow:hidden}
+.search-panel::before{content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--accent), var(--cyan), var(--purple))}
+.search-panel h2{font-size:16px; margin-bottom:14px; display:flex; align-items:center; gap:8px}
+.search-row{display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap}
+.field{display:flex; flex-direction:column; gap:4px}
+.field label{font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.5px}
+.field input, .field select{background:var(--bg2); color:var(--text); border:1px solid var(--border);
+  border-radius:var(--radius-sm); padding:9px 14px; font-size:13px; font-family:inherit;
+  transition:border-color .2s, box-shadow .2s; outline:none}
+.field input:focus, .field select:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow)}
+.field input::placeholder{color:var(--muted2)}
+.search-input{min-width:320px}
+
+/* ─── Buttons ─── */
+.btn{border:0; border-radius:var(--radius-sm); padding:9px 18px; font-size:13px; font-weight:600;
+  cursor:pointer; transition:all .2s; font-family:inherit; display:inline-flex; align-items:center; gap:6px}
+.btn:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+.btn-primary{background:linear-gradient(135deg, var(--accent), #4f46e5); color:#fff}
+.btn-primary:hover{background:linear-gradient(135deg, var(--accent2), var(--accent))}
+.btn-secondary{background:var(--panel2); color:var(--text2); border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--muted); background:var(--panel3)}
+.btn-danger{background:var(--red-dim); color:var(--red); border:1px solid transparent}
+.btn-danger:hover{background:rgba(248,113,113,.22)}
+.btn-success{background:var(--green-dim); color:var(--green)}
+.btn-sm{padding:5px 12px; font-size:12px}
+.btn-icon{padding:5px 8px; font-size:14px; background:transparent; border:1px solid var(--border);
+  color:var(--muted); border-radius:var(--radius-sm); cursor:pointer}
+.btn-icon:hover{color:var(--text); border-color:var(--muted)}
+
+/* ─── Cards ─── */
+.card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:16px}
+.card-header{padding:14px 18px; border-bottom:1px solid var(--border); display:flex;
+  align-items:center; gap:10px; flex-wrap:wrap}
+.card-header h3{font-size:14px; font-weight:600}
+.card-body{padding:0}
+
+/* ─── Table ─── */
+table{width:100%; border-collapse:collapse; font-size:13px}
+th{text-align:left; padding:10px 14px; color:var(--muted); font-weight:600; font-size:11px;
+  text-transform:uppercase; letter-spacing:.5px; border-bottom:1px solid var(--border);
+  background:var(--panel2); position:sticky; top:0; z-index:2}
+td{padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:middle}
+tr{transition:background .15s}
+tr:hover td{background:var(--panel2)}
+.col-num{font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+.col-title{max-width:280px; overflow:hidden; text-overflow:ellipsis}
+
+/* ─── Badges ─── */
+.badge{display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:20px;
+  font-size:11px; font-weight:600; white-space:nowrap}
+.badge-high{background:var(--green-dim); color:var(--green)}
+.badge-med{background:var(--orange-dim); color:var(--orange)}
+.badge-low{background:var(--yellow-dim); color:var(--yellow)}
+.badge-none{background:rgba(107,122,141,.12); color:var(--muted)}
+.badge-unchecked{background:var(--panel2); color:var(--muted2); border:1px dashed var(--border2)}
+.badge-checking{background:var(--accent-glow); color:var(--accent2); animation:pulse 1.5s infinite}
+.tag{display:inline-block; background:var(--panel3); border:1px solid var(--border);
+  border-radius:5px; padding:1px 8px; font-size:11px; color:var(--text2)}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* ─── Reuse Score Meter ─── */
+.score-bar{display:flex; align-items:center; gap:8px}
+.score-fill{height:6px; border-radius:3px; min-width:4px; transition:width .5s ease}
+.score-fill.high{background:var(--green)} .score-fill.med{background:var(--orange)}
+.score-fill.low{background:var(--yellow)} .score-fill.none{background:var(--muted2)}
+.score-val{font-weight:700; font-size:13px; font-variant-numeric:tabular-nums; min-width:36px}
+
+/* ─── Channel thumbnail ─── */
+.ch-thumb{width:36px; height:36px; border-radius:50%; object-fit:cover; border:2px solid var(--border)}
+.ch-info{display:flex; align-items:center; gap:10px}
+.ch-name{font-weight:600; font-size:13px}
+.ch-handle{font-size:11px; color:var(--muted)}
+
+/* ─── Progress ─── */
+.progress-card{background:var(--panel); border:1px solid var(--accent); border-radius:var(--radius);
+  padding:16px 20px; margin-bottom:16px; display:none}
+.progress-card.show{display:block}
+.progress-bar-track{height:6px; background:var(--panel2); border-radius:4px; overflow:hidden; margin:10px 0}
+.progress-bar-fill{height:100%; background:linear-gradient(90deg, var(--accent), var(--cyan));
+  transition:width .3s; border-radius:4px}
+.logbox{background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm);
+  padding:10px; font:11px/1.6 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  max-height:180px; overflow:auto; color:var(--text2); white-space:pre-wrap; margin-top:8px}
+
+/* ─── Detail modal ─── */
+.modal-overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:100;
+  align-items:center; justify-content:center; backdrop-filter:blur(4px)}
+.modal-overlay.show{display:flex}
+.modal{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:0; max-width:860px; width:94%; max-height:88vh; overflow:hidden; box-shadow:var(--shadow-lg);
+  display:flex; flex-direction:column}
+.modal-head{padding:18px 22px; border-bottom:1px solid var(--border); display:flex;
+  align-items:center; gap:12px}
+.modal-head h3{font-size:15px; flex:1}
+.modal-body{padding:20px 22px; overflow-y:auto; flex:1}
+.modal-footer{padding:14px 22px; border-top:1px solid var(--border); display:flex; gap:8px; justify-content:flex-end}
+
+/* ─── Detail grid ─── */
+.detail-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px}
+.detail-item{background:var(--panel2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px}
+.detail-item label{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; display:block; margin-bottom:4px}
+.detail-item .value{font-size:18px; font-weight:700; color:var(--cyan)}
+.detail-item .value.green{color:var(--green)}
+.detail-item .value.orange{color:var(--orange)}
+
+.section-title{font-size:13px; font-weight:600; color:var(--muted); text-transform:uppercase;
+  letter-spacing:.6px; margin:20px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border)}
+
+/* ─── Toast ─── */
+.toast{position:fixed; bottom:20px; right:20px; background:var(--panel); border:1px solid var(--border);
+  border-left:3px solid var(--accent); border-radius:var(--radius-sm); padding:12px 18px; z-index:200;
+  max-width:420px; box-shadow:var(--shadow-lg); opacity:0; transform:translateY(10px); transition:.25s;
+  font-size:13px}
+.toast.show{opacity:1; transform:none}
+.toast.err{border-left-color:var(--red)} .toast.ok{border-left-color:var(--green)}
+
+/* ─── Empty state ─── */
+.empty{text-align:center; color:var(--muted); padding:48px 20px; font-size:13px}
+.empty .icon{font-size:40px; margin-bottom:12px; opacity:.4}
+
+/* ─── Responsive ─── */
+@media(max-width:768px){
+  .search-input{min-width:200px}
+  .detail-grid{grid-template-columns:1fr}
+  .stats-bar{gap:6px}
+  .container{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a href="/" class="back-link">← Trend Radar</a>
+  <div class="logo">
+    <span class="icon">🔍</span>
+    <span class="yt">YT</span><span class="sep">×</span><span class="tk">TikTok</span> Research
+  </div>
+  <div class="spacer"></div>
+  <div class="stats-bar" id="statsBar"></div>
+</div>
+
+<div class="container">
+  <!-- Search panel -->
+  <div class="search-panel">
+    <h2>🎯 Tìm kênh YouTube theo lĩnh vực</h2>
+    <div class="search-row">
+      <div class="field">
+        <label>Từ khóa / Lĩnh vực</label>
+        <input id="searchQuery" class="search-input" type="text" placeholder="VD: cooking recipes, pet care, tech review..."
+               onkeydown="if(event.key==='Enter')doSearch()">
+      </div>
+      <div class="field">
+        <label>Ngách (tag)</label>
+        <input id="searchNiche" type="text" placeholder="food, pets, tech..." style="width:150px">
+      </div>
+      <div class="field">
+        <label>Số kênh</label>
+        <select id="searchMax">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="30">30</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="btnSearch" onclick="doSearch()">
+        <span>🔎</span> Tìm kiếm
+      </button>
+    </div>
+  </div>
+
+  <!-- Cross-check progress -->
+  <div class="progress-card" id="progressCard">
+    <div style="display:flex; align-items:center; gap:10px">
+      <b id="progPhase">Đang cross-check TikTok…</b>
+      <span class="spacer"></span>
+      <span class="muted" style="font-size:12px" id="progCount"></span>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progBar" style="width:0%"></div>
+    </div>
+    <div class="logbox" id="progLog"></div>
+  </div>
+
+  <!-- Results table -->
+  <div class="card">
+    <div class="card-header">
+      <h3>📊 Kênh YouTube đã nghiên cứu</h3>
+      <span class="spacer"></span>
+      <button class="btn btn-secondary btn-sm" onclick="crosscheckAll()" id="btnCrosscheck" title="Cross-check tất cả kênh chưa check">
+        ⚡ Cross-check tất cả
+      </button>
+      <button class="btn btn-secondary btn-sm" onclick="loadChannels()">↻ Làm mới</button>
+    </div>
+    <div class="card-body" style="overflow-x:auto">
+      <table>
+        <thead><tr>
+          <th style="width:40px"></th>
+          <th>Kênh</th>
+          <th class="col-num">Subscriber</th>
+          <th class="col-num">Total Views</th>
+          <th class="col-num">Videos</th>
+          <th class="col-num">Avg Views</th>
+          <th>TikTok Reuse</th>
+          <th class="col-num">TK TikTok</th>
+          <th class="col-num">Score</th>
+          <th style="width:100px"></th>
+        </tr></thead>
+        <tbody id="chBody"></tbody>
+      </table>
+      <div class="empty" id="chEmpty">
+        <div class="icon">🔍</div>
+        <p>Chưa có kênh nào. Nhập từ khóa lĩnh vực ở trên để bắt đầu tìm kiếm.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Channel Detail Modal -->
+<div class="modal-overlay" id="modalDetail">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="detailTitle">Chi tiết kênh</h3>
+      <button class="btn-icon" onclick="hideModal('modalDetail')" title="Đóng">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" onclick="hideModal('modalDetail')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Channel Modal -->
+<div class="modal-overlay" id="modalAdd">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-head">
+      <h3>Thêm kênh YouTube thủ công</h3>
+      <button class="btn-icon" onclick="hideModal('modalAdd')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field" style="margin-bottom:12px">
+        <label>YouTube URL hoặc Channel ID</label>
+        <input id="addUrl" placeholder="https://youtube.com/@channelname hoặc UCxxxxxxx" style="width:100%">
+      </div>
+      <div class="field">
+        <label>Ngách (tag)</label>
+        <input id="addNiche" placeholder="food, tech..." style="width:100%">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" onclick="hideModal('modalAdd')">Hủy</button>
+      <button class="btn btn-primary btn-sm" onclick="addChannel()">Thêm kênh</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let POLL = null;
+
+// ─── Utilities ───
+function toast(msg, type) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type || '');
+  setTimeout(() => t.className = 'toast', 3500);
+}
+function showModal(id) { $(id).classList.add('show') }
+function hideModal(id) { $(id).classList.remove('show') }
+function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+
+async function jget(u) { const r = await fetch(u); return r.json() }
+async function jpost(u, b) {
+  const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) });
+  return r.json();
+}
+async function jdel(u) { const r = await fetch(u, { method: 'DELETE' }); return r.json() }
+
+function fmtNum(n) {
+  n = +n || 0;
+  if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
+  if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+  return n.toString();
+}
+
+function reuseLevel(score) {
+  if (score >= 5) return { cls: 'badge-high', text: '🟢 Cao', color: 'green' };
+  if (score >= 2) return { cls: 'badge-med', text: '🟡 TB', color: 'orange' };
+  if (score >= 0.5) return { cls: 'badge-low', text: '🟠 Thấp', color: 'orange' };
+  if (score > 0) return { cls: 'badge-none', text: '⚪ Rất thấp', color: '' };
+  return { cls: 'badge-none', text: '—', color: '' };
+}
+
+// ─── Stats bar ───
+function renderStats(stats) {
+  if (!stats) return;
+  $('statsBar').innerHTML = `
+    <div class="stat-chip"><span>Kênh</span> <b>${stats.channels || 0}</b></div>
+    <div class="stat-chip"><span>Đã check</span> <b>${stats.checked || 0}</b></div>
+    <div class="stat-chip ${stats.with_reuse ? '' : 'warn'}"><span>Có reuse</span> <b>${stats.with_reuse || 0}</b></div>
+    <div class="stat-chip"><span>TK TikTok</span> <b>${stats.total_tiktok_accounts || 0}</b></div>`;
+}
+
+// ─── Search ───
+async function doSearch() {
+  const q = $('searchQuery').value.trim();
+  if (!q) return toast('Nhập từ khóa lĩnh vực', 'err');
+  const niche = $('searchNiche').value.trim();
+  const max = $('searchMax').value;
+  $('btnSearch').disabled = true;
+  $('btnSearch').innerHTML = '<span>⏳</span> Đang tìm…';
+  try {
+    const d = await jget(`/api/ytresearch/search?q=${encodeURIComponent(q)}&niche=${encodeURIComponent(niche)}&max=${max}`);
+    if (d.ok) {
+      toast(`Tìm thấy ${(d.channels||[]).length} kênh (quota: ${d.quota_used || '?'} units)`, 'ok');
+      loadChannels();
+    } else {
+      toast(d.error || 'Lỗi tìm kiếm', 'err');
+    }
+  } catch (e) {
+    toast('Lỗi kết nối: ' + e.message, 'err');
+  }
+  $('btnSearch').disabled = false;
+  $('btnSearch').innerHTML = '<span>🔎</span> Tìm kiếm';
+}
+
+// ─── Channels table ───
+async function loadChannels() {
+  const d = await jget('/api/ytresearch/channels');
+  const channels = d.channels || [];
+  renderStats(d.stats);
+  $('chEmpty').style.display = channels.length ? 'none' : 'block';
+  const body = $('chBody');
+  body.innerHTML = '';
+  channels.forEach(ch => {
+    const tr = document.createElement('tr');
+    const thumb = ch.thumbnail_url
+      ? `<img class="ch-thumb" src="${esc(ch.thumbnail_url)}" alt="" loading="lazy">`
+      : '<div class="ch-thumb" style="background:var(--panel3);display:flex;align-items:center;justify-content:center;font-size:16px">📺</div>';
+
+    const level = ch.tiktok_checked ? reuseLevel(ch.tiktok_reuse_score) : null;
+    const reuseBadge = ch.tiktok_checked
+      ? `<span class="badge ${level.cls}">${level.text}</span>`
+      : `<span class="badge badge-unchecked">chưa check</span>`;
+
+    const scoreWidth = Math.min(ch.tiktok_reuse_score * 10, 100);
+    const scoreColor = ch.tiktok_reuse_score >= 5 ? 'high' : ch.tiktok_reuse_score >= 2 ? 'med' : ch.tiktok_reuse_score >= 0.5 ? 'low' : 'none';
+
+    tr.innerHTML = `
+      <td>${thumb}</td>
+      <td>
+        <div class="ch-info" style="flex-direction:column;align-items:flex-start;gap:2px">
+          <a href="https://youtube.com/channel/${esc(ch.id)}" target="_blank" class="ch-name">${esc(ch.title)}</a>
+          <span class="ch-handle">${esc(ch.handle || ch.id)}</span>
+          ${ch.niche ? '<span class="tag">' + esc(ch.niche) + '</span>' : ''}
+        </div>
+      </td>
+      <td class="col-num">${fmtNum(ch.subscriber_count)}</td>
+      <td class="col-num">${fmtNum(ch.view_count)}</td>
+      <td class="col-num">${fmtNum(ch.video_count)}</td>
+      <td class="col-num" style="font-weight:600;color:var(--cyan)">${fmtNum(ch.avg_views)}</td>
+      <td>${reuseBadge}</td>
+      <td class="col-num" style="font-weight:600;color:${ch.tiktok_accounts > 0 ? 'var(--green)' : 'var(--muted)'}">${ch.tiktok_accounts || '—'}</td>
+      <td>
+        <div class="score-bar">
+          <div class="score-fill ${scoreColor}" style="width:${scoreWidth}px;height:6px;border-radius:3px"></div>
+          <span class="score-val" style="color:${ch.tiktok_reuse_score >= 5 ? 'var(--green)' : ch.tiktok_reuse_score >= 2 ? 'var(--orange)' : 'var(--muted)'}">${ch.tiktok_reuse_score > 0 ? ch.tiktok_reuse_score.toFixed(1) : '—'}</span>
+        </div>
+      </td>
+      <td>
+        <div style="display:flex;gap:4px">
+          <button class="btn btn-sm btn-secondary" onclick="openDetail('${esc(ch.id)}')" title="Chi tiết">📋</button>
+          <button class="btn btn-sm btn-success" onclick="crosscheckOne('${esc(ch.id)}')" title="Cross-check TikTok">⚡</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteCh('${esc(ch.id)}')" title="Xóa">🗑</button>
+        </div>
+      </td>`;
+    body.appendChild(tr);
+  });
+}
+
+// ─── Cross-check ───
+async function crosscheckOne(channelId) {
+  toast('Đang cross-check TikTok…', '');
+  const d = await jpost(`/api/ytresearch/crosscheck/${encodeURIComponent(channelId)}`);
+  if (d.ok) {
+    toast(`✅ ${d.accounts} TK TikTok, ${d.matches} matches, score=${d.reuse_score}`, 'ok');
+    loadChannels();
+  } else {
+    toast(d.error || 'Lỗi cross-check', 'err');
+  }
+}
+
+async function crosscheckAll() {
+  const d = await jpost('/api/ytresearch/crosscheck/batch');
+  if (!d.ok) return toast(d.error || 'Lỗi', 'err');
+  toast(`Bắt đầu cross-check ${d.total} kênh…`, 'ok');
+  pollCrosscheck();
+}
+
+function pollCrosscheck() {
+  if (POLL) clearInterval(POLL);
+  POLL = setInterval(async () => {
+    const d = await jget('/api/ytresearch/crosscheck/status');
+    const s = d.state;
+    const card = $('progressCard');
+    if (s.running) {
+      card.classList.add('show');
+      $('btnCrosscheck').disabled = true;
+      $('progPhase').textContent = `Cross-check: ${s.current || '...'}`;
+      $('progCount').textContent = `${s.done}/${s.total}`;
+      $('progBar').style.width = (s.total ? 100 * s.done / s.total : 0) + '%';
+      $('progLog').textContent = (s.log || []).slice(-25).join('\n');
+      $('progLog').scrollTop = 1e9;
+    } else {
+      $('btnCrosscheck').disabled = false;
+      if (card.classList.contains('show')) {
+        card.classList.remove('show');
+        clearInterval(POLL); POLL = null;
+        toast('Cross-check hoàn tất', 'ok');
+        loadChannels();
+      }
+    }
+  }, 1500);
+}
+
+// ─── Detail modal ───
+async function openDetail(channelId) {
+  const d = await jget(`/api/ytresearch/channel/${encodeURIComponent(channelId)}`);
+  if (!d.ok) return toast(d.error || 'Lỗi', 'err');
+  const ch = d.channel;
+  const videos = d.videos || [];
+  const cc = d.crosscheck || [];
+  const accounts = d.tiktok_accounts || [];
+
+  $('detailTitle').textContent = ch.title || ch.id;
+
+  let html = `
+    <div class="detail-grid">
+      <div class="detail-item"><label>Subscribers</label><div class="value">${fmtNum(ch.subscriber_count)}</div></div>
+      <div class="detail-item"><label>Total Views</label><div class="value">${fmtNum(ch.view_count)}</div></div>
+      <div class="detail-item"><label>Avg Views/Video</label><div class="value">${fmtNum(ch.avg_views)}</div></div>
+      <div class="detail-item"><label>TikTok Accounts</label><div class="value ${ch.tiktok_accounts > 0 ? 'green' : ''}">${ch.tiktok_accounts || 0}</div></div>
+      <div class="detail-item"><label>Reuse Score</label><div class="value ${ch.tiktok_reuse_score >= 5 ? 'green' : ch.tiktok_reuse_score >= 2 ? 'orange' : ''}">${(ch.tiktok_reuse_score || 0).toFixed(1)}</div></div>
+      <div class="detail-item"><label>Videos</label><div class="value">${ch.video_count}</div></div>
+    </div>`;
+
+  // Top videos
+  if (videos.length) {
+    html += `<div class="section-title">📹 Top Videos</div><table><thead><tr>
+      <th>Tiêu đề</th><th class="col-num">Views</th><th class="col-num">Likes</th><th class="col-num">Comments</th>
+    </tr></thead><tbody>`;
+    for (const v of videos.slice(0, 15)) {
+      html += `<tr>
+        <td class="col-title"><a href="https://youtube.com/watch?v=${esc(v.id)}" target="_blank">${esc(v.title)}</a></td>
+        <td class="col-num">${fmtNum(v.view_count)}</td>
+        <td class="col-num">${fmtNum(v.like_count)}</td>
+        <td class="col-num">${fmtNum(v.comment_count)}</td>
+      </tr>`;
+    }
+    html += '</tbody></table>';
+  }
+
+  // TikTok accounts
+  if (accounts.length) {
+    html += `<div class="section-title">👥 TikTok Accounts đã tái sử dụng (${accounts.length})</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">`;
+    for (const a of accounts) {
+      html += `<a href="https://tiktok.com/@${esc(a)}" target="_blank" class="tag" style="font-size:12px;padding:4px 10px">@${esc(a)}</a>`;
+    }
+    html += '</div>';
+  }
+
+  // Cross-check matches
+  if (cc.length) {
+    html += `<div class="section-title">🔗 Chi tiết Cross-check (${cc.length} kết quả)</div>
+      <table><thead><tr>
+        <th>TikTok Account</th><th>Query</th><th>Loại</th><th class="col-num">Views</th><th class="col-num">Confidence</th>
+      </tr></thead><tbody>`;
+    for (const r of cc.slice(0, 50)) {
+      const confColor = r.confidence >= 0.7 ? 'var(--green)' : r.confidence >= 0.5 ? 'var(--orange)' : 'var(--muted)';
+      html += `<tr>
+        <td><a href="https://tiktok.com/@${esc(r.tiktok_handle)}" target="_blank">@${esc(r.tiktok_handle)}</a>
+          ${r.tiktok_nickname ? '<br><span class="ch-handle">' + esc(r.tiktok_nickname) + '</span>' : ''}</td>
+        <td class="col-title" style="max-width:200px">${esc(r.search_query)}</td>
+        <td><span class="tag">${esc(r.query_type)}</span></td>
+        <td class="col-num">${fmtNum(r.tiktok_views)}</td>
+        <td class="col-num" style="color:${confColor};font-weight:600">${(r.confidence * 100).toFixed(0)}%</td>
+      </tr>`;
+    }
+    html += '</tbody></table>';
+  } else if (ch.tiktok_checked) {
+    html += `<div class="section-title">🔗 Cross-check</div>
+      <div class="empty" style="padding:20px"><p>Không tìm thấy dấu hiệu tái sử dụng trên TikTok.</p></div>`;
+  }
+
+  $('detailBody').innerHTML = html;
+  showModal('modalDetail');
+}
+
+// ─── Delete ───
+async function deleteCh(id) {
+  if (!confirm('Xóa kênh này và tất cả dữ liệu cross-check?')) return;
+  await jdel(`/api/ytresearch/channel/${encodeURIComponent(id)}`);
+  toast('Đã xóa', 'ok');
+  loadChannels();
+}
+
+// ─── Add channel manual ───
+async function addChannel() {
+  const url = $('addUrl').value.trim();
+  if (!url) return toast('Nhập URL hoặc Channel ID', 'err');
+  const niche = $('addNiche').value.trim();
+  const d = await jpost('/api/ytresearch/channels', { url, channel_id: url, niche });
+  if (d.ok) {
+    toast('Đã thêm kênh ' + (d.channel?.title || ''), 'ok');
+    hideModal('modalAdd');
+    $('addUrl').value = '';
+    loadChannels();
+  } else {
+    toast(d.error || 'Lỗi', 'err');
+  }
+}
+
+// ─── Init ───
+loadChannels();
+// Check if crosscheck is running
+jget('/api/ytresearch/crosscheck/status').then(d => {
+  if (d.state && d.state.running) pollCrosscheck();
+});
+</script>
+</body>
+</html>

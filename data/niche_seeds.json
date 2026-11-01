@@ -1,0 +1,576 @@
+{
+  "_note": "Từ khóa TikTok để KHÁM PHÁ kênh cho từng ngách KICH BAN. market: VN/US. Sửa/bổ sung tự do.",
+  "niches": [
+    {
+      "id": "health_quabao",
+      "name": "Health · Phim quả báo",
+      "market": "VN",
+      "keywords": [
+        "phim quả báo",
+        "nhân quả báo ứng phim ngắn"
+      ]
+    },
+    {
+      "id": "health_mechongnangdau",
+      "name": "Health · Mẹ chồng nàng dâu",
+      "market": "VN",
+      "keywords": [
+        "mẹ chồng nàng dâu drama",
+        "drama mẹ chồng"
+      ]
+    },
+    {
+      "id": "health_dramacaotrao",
+      "name": "Health · Drama cao trào",
+      "market": "VN",
+      "keywords": [
+        "phim ngắn drama gia đình",
+        "drama gia đình cao trào"
+      ]
+    },
+    {
+      "id": "health_3hoi",
+      "name": "Health · Cấu trúc 3 hồi",
+      "market": "VN",
+      "keywords": [
+        "phim ngắn nhân quả",
+        "câu chuyện gia đình cảm động"
+      ]
+    },
+    {
+      "id": "health_5buoc",
+      "name": "Health · Kể chuyện 5 bước",
+      "market": "VN",
+      "keywords": [
+        "kể chuyện đời thường chữa lành",
+        "chuyện cảm động cuộc sống"
+      ]
+    },
+    {
+      "id": "health_meodangian",
+      "name": "Health · Bà cụ mẹo dân gian",
+      "market": "VN",
+      "keywords": [
+        "mẹo dân gian bà cụ",
+        "mẹo vặt dân gian sức khỏe"
+      ]
+    },
+    {
+      "id": "health_raucuai",
+      "name": "Health · Gia đình rau củ AI",
+      "market": "VN",
+      "keywords": [
+        "gia đình rau củ quả",
+        "rau củ quả 3d drama"
+      ]
+    },
+    {
+      "id": "vochonghealth",
+      "name": "Vợ chồng health",
+      "market": "VN",
+      "keywords": [
+        "drama vợ chồng",
+        "chuyện vợ chồng phim ngắn"
+      ]
+    },
+    {
+      "id": "health_nguoi",
+      "name": "HEALTH - NGƯỜI",
+      "market": "VN",
+      "keywords": [
+        "phim ngắn sức khỏe",
+        "review sức khỏe gia đình"
+      ]
+    },
+    {
+      "id": "fashion3",
+      "name": "Fashion 3",
+      "market": "VN",
+      "keywords": [
+        "review đồ mặc thử",
+        "phối đồ try on"
+      ]
+    },
+    {
+      "id": "phache",
+      "name": "Pha chế",
+      "market": "VN",
+      "keywords": [
+        "công thức pha chế",
+        "pha chế đồ uống"
+      ]
+    },
+    {
+      "id": "sachvangoc",
+      "name": "Sách",
+      "market": "VN",
+      "keywords": [
+        "review sách hay",
+        "tóm tắt sách"
+      ]
+    },
+    {
+      "id": "tamly",
+      "name": "Tâm lý",
+      "market": "VN",
+      "keywords": [
+        "sự thật tâm lý học",
+        "tâm lý học thú vị"
+      ]
+    },
+    {
+      "id": "trinhanluanthe",
+      "name": "Tri nhân luận thế",
+      "market": "VN",
+      "keywords": [
+        "cổ nhân dạy",
+        "triết lý đối nhân xử thế"
+      ]
+    },
+    {
+      "id": "us_petdrama",
+      "name": "US · Pet Emotional Drama",
+      "market": "US",
+      "keywords": [
+        "ai dog emotional story",
+        "pet loyalty ai animation"
+      ]
+    },
+    {
+      "id": "us_animalkingdom",
+      "name": "US · Animal Kingdom Drama",
+      "market": "US",
+      "keywords": [
+        "animal kingdom ai drama",
+        "lion president ai"
+      ]
+    },
+    {
+      "id": "us_babydrama",
+      "name": "US · AI Baby Podcast",
+      "market": "US",
+      "keywords": [
+        "ai baby podcast",
+        "babies podcast debate"
+      ]
+    },
+    {
+      "id": "us_talkingobjects",
+      "name": "US · Talking Objects",
+      "market": "US",
+      "keywords": [
+        "ai talking objects animation",
+        "ai objects with feelings",
+        "household objects talk ai"
+      ]
+    },
+    {
+      "id": "us_thelastones",
+      "name": "US · The Last Ones",
+      "market": "US",
+      "keywords": [
+        "ai last of its kind story",
+        "ai extinction pov story",
+        "ai last animal on earth"
+      ]
+    },
+    {
+      "id": "us_bigfoot",
+      "name": "US · Bigfoot Vlog",
+      "market": "US",
+      "keywords": [
+        "bigfoot vlog ai",
+        "bigfoot pov forest"
+      ]
+    },
+    {
+      "id": "us_monstergroup",
+      "name": "US · Monster Support Group",
+      "market": "US",
+      "keywords": [
+        "ai monster therapy group",
+        "ai creature support group",
+        "retired monster ai animation"
+      ]
+    },
+    {
+      "id": "us_animalsports",
+      "name": "US · Animal Sports",
+      "market": "US",
+      "keywords": [
+        "animals playing sports ai",
+        "animal olympics"
+      ]
+    },
+    {
+      "id": "us_datingshow",
+      "name": "US · Interspecies Dating Show",
+      "market": "US",
+      "keywords": [
+        "creature dating show",
+        "monster dating show ai"
+      ]
+    },
+    {
+      "id": "us_toldbackwards",
+      "name": "US · Told Backwards",
+      "market": "US",
+      "keywords": [
+        "story told backwards",
+        "reverse story pov"
+      ]
+    },
+    {
+      "id": "us_museum",
+      "name": "US · Museum of Human Things",
+      "market": "US",
+      "keywords": [
+        "ai alien archaeologist humans",
+        "ai future museum humans",
+        "aliens explain human objects ai"
+      ]
+    },
+    {
+      "id": "us_emotionsroommates",
+      "name": "US · Emotions Live Here",
+      "market": "US",
+      "keywords": [
+        "ai emotions as characters",
+        "anxiety character ai animation",
+        "ai feelings living together"
+      ]
+    },
+    {
+      "id": "us_onelife",
+      "name": "US · A Life",
+      "market": "US",
+      "keywords": [
+        "ai life of an object",
+        "ai lifespan story animation",
+        "ai whole life in 60 seconds"
+      ]
+    },
+    {
+      "id": "us_oneplace",
+      "name": "US · One Place, A Thousand Years",
+      "market": "US",
+      "keywords": [
+        "ai time lapse of one place",
+        "ai story same place centuries",
+        "ai history of a place animation"
+      ]
+    },
+    {
+      "id": "us_bedtime",
+      "name": "US · Bedtime Stories",
+      "market": "US",
+      "keywords": [
+        "ai mermaid story",
+        "mermaid queen ai",
+        "ai ancient dragon",
+        "ai fairy magic short",
+        "mythical creature ai animation"
+      ]
+    },
+    {
+      "id": "us_fieldnotes",
+      "name": "US · Field Notes on Humans",
+      "market": "US",
+      "keywords": [
+        "ai alien observing humans",
+        "ai documentary about humans",
+        "alien field notes ai"
+      ]
+    },
+    {
+      "id": "us_lettersfuture",
+      "name": "US · Letters from the Future",
+      "market": "US",
+      "keywords": [
+        "ai letter from the future",
+        "ai message from future story",
+        "ai sci fi letter animation"
+      ]
+    },
+    {
+      "id": "us_minorgods",
+      "name": "US · The Understudy Gods",
+      "market": "US",
+      "keywords": [
+        "ai gods office comedy",
+        "ai greek mythology comedy",
+        "ai god bureaucracy animation"
+      ]
+    },
+    {
+      "id": "us_dreamlogs",
+      "name": "US · Dreamlogs",
+      "market": "US",
+      "keywords": [
+        "ai dream sequence story",
+        "ai surreal dream animation",
+        "liminal space ai video"
+      ]
+    },
+    {
+      "id": "us_3amsociety",
+      "name": "US · The 3 AM Society",
+      "market": "US",
+      "keywords": [
+        "ai tiny world inside object",
+        "cut open reveal ai",
+        "ai secret civilization inside"
+      ]
+    },
+    {
+      "id": "yt_us_history_sucks",
+      "name": "YT US · Lịch sử: Why it sucks to be",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "why it sucks to be medieval",
+        "why it sucked to be ancient"
+      ]
+    },
+    {
+      "id": "yt_us_history_survive",
+      "name": "YT US · Lịch sử: Would you survive",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "would you survive in medieval times",
+        "why you wouldn't survive ancient"
+      ]
+    },
+    {
+      "id": "yt_us_psych",
+      "name": "YT US · Psychology of people who",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "psychology of people who",
+        "psychology of gen x"
+      ]
+    },
+    {
+      "id": "yt_us_money_eli5",
+      "name": "YT US · Tiền: explained like you're 5",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "explained like you're 5 economics",
+        "financial crisis explained animated"
+      ]
+    },
+    {
+      "id": "yt_us_money_why",
+      "name": "YT US · Tiền: why can't we / why is",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "why can't we just print more money",
+        "why every country is in debt"
+      ]
+    },
+    {
+      "id": "yt_us_every_explained",
+      "name": "YT US · Every X explained",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "every explained in minutes animated",
+        "every type of explained animation"
+      ]
+    },
+    {
+      "id": "yt_us_work_comedy",
+      "name": "YT US · Hài công sở/blue collar",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "blue collar animation",
+        "when your manager animation"
+      ]
+    },
+    {
+      "id": "yt_us_corporate_explained",
+      "name": "YT US · Corporate/công việc giải thích",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "corporate jargon explained animated",
+        "why corporate jobs are miserable"
+      ]
+    },
+    {
+      "id": "yt_us_dark_business",
+      "name": "YT US · Kinh doanh bóng tối/scam",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "how scams work animated",
+        "biggest corporate fraud explained"
+      ]
+    },
+    {
+      "id": "yt_us_brand_fall",
+      "name": "YT US · Thương hiệu sụp đổ",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "the rise and fall of company animated",
+        "what happened to brand"
+      ]
+    },
+    {
+      "id": "yt_us_law_weird",
+      "name": "YT US · Luật kỳ quặc / tình huống pháp lý",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "can you legally animated",
+        "weird laws explained animated"
+      ]
+    },
+    {
+      "id": "yt_us_body_mind",
+      "name": "YT US · Cơ thể/não khi…",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "what happens to your body if you stop",
+        "what happens to your brain when"
+      ]
+    },
+    {
+      "id": "yt_us_social_class",
+      "name": "YT US · Giai cấp/giàu nghèo người lớn",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "old money vs new money explained",
+        "how rich people think animated"
+      ]
+    },
+    {
+      "id": "yt_us_generations",
+      "name": "YT US · Thế hệ (Gen X, Millennials, Boomers)",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "growing up in the 90s animated",
+        "boomers vs millennials explained"
+      ]
+    },
+    {
+      "id": "yt_us_relationship",
+      "name": "YT US · Quan hệ/hẹn hò người lớn",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "modern dating explained",
+        "why men women relationship psychology animated"
+      ]
+    },
+    {
+      "id": "yt_us_parenting_adult",
+      "name": "YT US · Làm cha mẹ (người lớn xem)",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "parenting comedy animation",
+        "dad life animated"
+      ]
+    },
+    {
+      "id": "yt_us_crime_animated",
+      "name": "YT US · True crime hoạt hình",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "true crime animated",
+        "crimes people got away with animated"
+      ]
+    },
+    {
+      "id": "yt_us_creepy_stories",
+      "name": "YT US · Chuyện rợn có thật hoạt hình",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "true scary stories animated",
+        "night shift horror stories animated"
+      ]
+    },
+    {
+      "id": "yt_us_mythology",
+      "name": "YT US · Thần thoại",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "greek mythology explained",
+        "mythical creatures you've never heard of"
+      ]
+    },
+    {
+      "id": "yt_us_whatif_sci",
+      "name": "YT US · What if khoa học",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "what if the earth animated",
+        "what would happen if you animated"
+      ]
+    },
+    {
+      "id": "yt_us_jobs_explained",
+      "name": "YT US · Nghề nghiệp bên trong",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "how much do they really make animated",
+        "day in the life of job explained animated"
+      ]
+    },
+    {
+      "id": "yt_us_bureaucracy",
+      "name": "YT US · Hệ thống Mỹ vô lý (y tế, thuế, HOA)",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "american healthcare explained animated",
+        "why taxes are so complicated explained"
+      ]
+    },
+    {
+      "id": "yt_us_food_history",
+      "name": "YT US · Lịch sử đồ ăn/vật dụng",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "history of food explained animated",
+        "why do we eat explained"
+      ]
+    },
+    {
+      "id": "yt_us_military_life",
+      "name": "YT US · Đời lính/quân sự",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "what it's like to be a soldier animated",
+        "military life explained animated"
+      ]
+    },
+    {
+      "id": "yt_us_survival_skills",
+      "name": "YT US · Sinh tồn/tình huống nguy hiểm",
+      "market": "US",
+      "platform": "youtube",
+      "keywords": [
+        "how to survive animated",
+        "what to do if you animated survival"
+      ]
+    }
+  ]
+}
